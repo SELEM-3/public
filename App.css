@@ -1,0 +1,109 @@
+import React, { useState } from 'react';
+import SkillCard from '../components/SkillCard';
+import FAQItem from '../components/FAQItem';
+import '../styles/exploreSkills.css';
+import logo from '../logo.jpeg';
+const mockSkills = [
+  { id: 1, name: 'React', level: 'Intermediate', users: 1250 },
+  { id: 2, name: 'UI/UX Design', level: 'Beginner', users: 840 },
+  { id: 3, name: 'English', level: 'Beginner', users: 3200 },
+  { id: 4, name: 'Graphic Design', level: 'Intermediate', users: 950 },
+  { id: 5, name: 'Node.js', level: 'Advanced', users: 670 },
+  { id: 6, name: 'Public Speaking', level: 'Beginner', users: 1500 },
+];
+
+const faqs = [
+  {
+    question: 'What is SkillBridge?',
+    answer: 'SkillBridge is a platform that allows you to discover new skills and share your own knowledge with a community of eager learners and mentors.'
+  },
+  {
+    question: 'How does skill exchange work?',
+    answer: 'You can offer your expertise in one subject and in return, find someone to teach you a skill you want to learn. It is a collaborative community based on mutual growth.'
+  },
+  {
+    question: 'Is the platform free?',
+    answer: 'Yes, basic skill exchange and browsing are completely free. We believe in accessible education for everyone.'
+  },
+  {
+    question: 'How can I start learning?',
+    answer: 'Simply browse the skills using the explore page, click on a skill you want to learn, and connect with available mentors or users offering that skill.'
+  },
+  {
+    question: 'Can I teach more than one skill?',
+    answer: 'Absolutely! You can list as many skills as you feel comfortable teaching. The more you share, the more you can learn from others.'
+  }
+];
+
+const ExploreSkills = () => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filterLevel, setFilterLevel] = useState('All');
+
+  const filteredSkills = mockSkills.filter(skill => {
+    const matchesSearch = skill.name.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesFilter = filterLevel === 'All' || skill.level === filterLevel;
+    return matchesSearch && matchesFilter;
+  });
+
+  return (
+    <div className="explore-page">
+      <img src={logo} className="app-logo" alt="logo" />
+      {/* Hero Section */}
+      <section className="hero-section">
+        <h1>Discover Skills. Share Knowledge.</h1>
+        <p>
+          Join SkillBridge to connect with mentors, exchange expertise, and learn something new every day.
+          Your journey to mastering new skills starts here.
+        </p>
+        <button className="btn-primary">Explore Now</button>
+      </section>
+
+      {/* Search Section */}
+      <section className="search-section">
+        <input
+          type="text"
+          className="search-input"
+          placeholder="Search for skills..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+        <select
+          className="filter-dropdown"
+          value={filterLevel}
+          onChange={(e) => setFilterLevel(e.target.value)}
+        >
+          <option value="All">All Levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </section>
+
+      {/* Skills Grid Section */}
+      <section className="skills-container">
+        <div className="skills-grid">
+          {filteredSkills.map(skill => (
+            <SkillCard key={skill.id} skill={skill} />
+          ))}
+        </div>
+        {filteredSkills.length === 0 && (
+          <div style={{ textAlign: 'center', marginTop: '2rem', color: 'var(--text-body)' }}>
+            No skills found matching your criteria.
+          </div>
+        )}
+      </section>
+
+      {/* FAQ Section */}
+      <section className="faq-section">
+        <h2 className="faq-title">Frequently Asked Questions</h2>
+        <div className="faq-list">
+          {faqs.map((faq, index) => (
+            <FAQItem key={index} question={faq.question} answer={faq.answer} />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default ExploreSkills;
